@@ -123,7 +123,26 @@ describe('CsvReader.read', () => {
             expect(result.data?.rows).toStrictEqual([])
         })
 
-        test.todo('handles commas inside quoted values')
+        test('handles commas inside quoted values', () => {
+            // Given
+            const path = 'data/with_commas.csv'
+
+            // When
+            const result = CsvReader.read(path)
+
+            // Then
+            expect(result.error).toBe(false)
+            expect(result.data?.headers).toStrictEqual([
+                'Codigo Producto',
+                'Producto',
+                'Precio'
+            ])
+            expect(result.data?.rows).toStrictEqual([
+                ['1', 'Marcador, Pilot Azul', '10'],
+                ['2', 'Marcador, Pilot Rojo', '10'],
+                ['3', 'Marcador, Pilot Negro', '10']
+            ])
+        })
     })
 
     describe('error response shape', () => {
